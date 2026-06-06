@@ -1,5 +1,6 @@
 #pragma once
-#include "configMapa.hpp"
+
+#include "configTile.hpp"
 
 #include "Shader.h"
 #include <gl/glew.h>
@@ -9,24 +10,20 @@
 class MapaTile{
 
     public:
-        MapaTile();
+        MapaTile(GLuint linhas, GLuint colunas);
         ~MapaTile();
         void carregarMapa();
         void carregarShader();
-        void carregarMatriz();
-        void CarregarVAO();
+        void carregarConfig();
 
 
     private:
 
-        GLint linhas,colunas;
-        GLint VAO, VBO;
+        GLuint linhas,colunas;
+        GLuint VAO, VBO;
         glm::mat4 mapa2D;
         Shader shaderPrograme;
 
-        void carregarVBO();
-        void carregarVAO();
-
-        std::vector<GLfloat> criarPontosTile(GLfloat x, GLfloat y);
+        void criarPontosTile();
 
 };
