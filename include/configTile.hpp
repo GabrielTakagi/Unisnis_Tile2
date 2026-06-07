@@ -1,0 +1,3 @@
+
+#define ALTURA_TILE 32
+#define LARGURA_TILE ALTURA_TILE*2

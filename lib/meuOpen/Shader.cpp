@@ -67,13 +67,7 @@ bool Shader::carregar_program()
         return true; 
     }
 
-    GLtransform = glGetUniformLocation(shader_programme, "transformacao");
     return false;
-}
-
-GLuint Shader::get_GLtrasform()
-{
-    return GLtransform;
 }
 
 GLint Shader::get_program(){
@@ -86,7 +80,11 @@ bool Shader::carregar_arquivo(const char* vs, const char* fs)
     parse_file_into_str(vs, vertex_shader, 1024 * 256);
 	parse_file_into_str(fs, fragment_shader, 1024 * 256);
 
-	return 0;
+	carregar_vshader(); // Compila o Vertex Shader
+    carregar_fshader(); // Compila o Fragment Shader
+    carregar_program(); // Linka os dois no programa final
+
+    return true;
 }
 
 bool Shader::parse_file_into_str (

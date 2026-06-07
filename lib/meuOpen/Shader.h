@@ -3,6 +3,7 @@
 #include <GL/glew.h>
 #include <glm/glm.hpp>
 #include <iostream>
+#include <cstring>
 
 class Shader
 {
@@ -14,7 +15,6 @@ public:
     bool carregar_vshader();
     bool carregar_fshader();
     bool carregar_program();
-    GLuint get_GLtrasform();
 
 private:
     char vertex_shader[1024 * 256];

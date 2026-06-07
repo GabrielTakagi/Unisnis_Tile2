@@ -9,7 +9,7 @@ bool Janela::janelaInit()
     }
 
     // Cria a janela
-    janela = glfwCreateWindow(ALTURA, LARGURA, NOME, NULL, NULL);
+    janela = glfwCreateWindow(ALTURA_JANELA, LARGURA_JANELA, NOME_JANELA, NULL, NULL);
     if (!janela) {
         glfwTerminate();
         return -1;

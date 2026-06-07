@@ -6,6 +6,8 @@
 #include <gl/glew.h>
 #include <glm/gtc/matrix_transform.hpp>
 #include <vector>
+#include <glm/gtc/type_ptr.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 
 class MapaTile{
 
@@ -15,11 +17,12 @@ class MapaTile{
         void carregarMapa();
         void carregarShader();
         void carregarConfig();
+        void desenharTile(GLfloat posX, GLfloat posY);
 
 
     private:
 
-        GLuint linhas,colunas;
+        GLuint linhas,colunas, projLoc, u_CorDoBloco, modelLoc;
         GLuint VAO, VBO;
         glm::mat4 mapa2D;
         Shader shaderPrograme;

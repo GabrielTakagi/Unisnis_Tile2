@@ -1,4 +1,4 @@
 
-#define ALTURA 720
-#define LARGURA 600
-#define NOME "TILEMAP"
+#define ALTURA_JANELA 720
+#define LARGURA_JANELA 600
+#define NOME_JANELA "TILEMAP"

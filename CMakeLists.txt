@@ -21,9 +21,24 @@ target_link_libraries(meuAPP PRIVATE
     opengl32
 )
 
+# Garante que a pasta static exista no build antes de copiar
+file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/static")
 
+# Comando para copiar o Vertex Shader
+add_custom_command(TARGET meuAPP POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy
+    "${CMAKE_SOURCE_DIR}/static/vMapShader.glsl"
+    "${CMAKE_BINARY_DIR}/static/vMapShader.glsl"
+    COMMENT "Copiando Vertex Shader para a pasta de build..."
+)
 
-
+# Comando para copiar o Fragment Shader
+add_custom_command(TARGET meuAPP POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy
+    "${CMAKE_SOURCE_DIR}/static/fMapShader.glsl"
+    "${CMAKE_BINARY_DIR}/static/fMapShader.glsl"
+    COMMENT "Copiando Fragment Shader para a pasta de build..."
+)
 
 
 
