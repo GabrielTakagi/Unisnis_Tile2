@@ -23,6 +23,8 @@ bool Janela::janelaInit()
         return -1;
     }
 
+    glfwSwapInterval(1);
+
     return 0;
 }
 
